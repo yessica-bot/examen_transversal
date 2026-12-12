@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.BibliotecaController">
+
+    <top>
+        <HBox spacing="10">
+            <Label text="Buscar:"/>
+            <TextField fx:id="txtBuscar"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tblMateriales">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código"/>
+                <TableColumn fx:id="colTitulo" text="Título"/>
+                <TableColumn fx:id="colTipo" text="Tipo"/>
+                <TableColumn fx:id="colResultado" text="Resultado"/>
+
+            </columns>
+        </TableView>
+    </center>
+
+    <right>
+        <VBox spacing="10">
+
+            <Label text="Código"/>
+            <TextField fx:id="txtCodigo"/>
+
+            <Label text="Título"/>
+            <TextField fx:id="txtTitulo"/>
+
+            <Label text="Tipo"/>
+            <ComboBox fx:id="cbTipo"/>
+
+            <Label text="Páginas"/>
+            <TextField fx:id="txtPaginas"/>
+
+            <Label text="Número Edición"/>
+            <TextField fx:id="txtEdicion"/>
+
+            <Button text="Nuevo" onAction="#nuevo"/>
+
+            <Button text="Guardar" onAction="#guardar"/>
+
+            <Button text="Cancelar" onAction="#cancelar"/>
+
+            <Button text="Eliminar" onAction="#eliminar"/>
+        </VBox>
+    </right>
+
+</BorderPane>
