@@ -10,8 +10,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.TableColumn;
 import model.MaterialBibliografico;
 import repository.MaterialRepository;
-
-
+import model.Libro;
+import model.Revista;
 
 public class BibliotecaController {
 
@@ -35,17 +35,18 @@ public class BibliotecaController {
 
     @FXML
     private TableView<MaterialBibliografico> tblMateriales;
-    @FXML
-    private TableColumn<?, ?> colCodigo;
 
     @FXML
-    private TableColumn<?, ?> colTitulo;
+    private TableColumn<MaterialBibliografico, String> colCodigo;
 
     @FXML
-    private TableColumn<?, ?> colTipo;
+    private TableColumn<MaterialBibliografico, String> colTitulo;
 
     @FXML
-    private TableColumn<?, ?> colResultado;
+    private TableColumn<MaterialBibliografico, String> colTipo;
+
+    @FXML
+    private TableColumn<MaterialBibliografico, String> colResultado;
 
     @FXML
     private final MaterialRepository repository =
@@ -62,55 +63,191 @@ public class BibliotecaController {
         );
 
 
-        System.out.println(tblMateriales);
+        colCodigo.setCellValueFactory(
+                new PropertyValueFactory<>("codigo"));
 
-    //    colCodigo.setCellValueFactory(
-      //          new PropertyValueFactory<>("codigo"));
+        colTitulo.setCellValueFactory(
+                new PropertyValueFactory<>("titulo"));
 
-    //    colTitulo.setCellValueFactory(
-        //        new PropertyValueFactory<>("titulo"));
+        colResultado.setCellValueFactory(cellData ->
 
-       // cargarDatos();
+                new javafx.beans.property.SimpleStringProperty(
+
+                        cellData.getValue()
+                                .obtenerResultado()
+
+                )
+        );
+
+        colTipo.setCellValueFactory(data -> {
+
+            if (data.getValue() instanceof Libro) {
+                return new javafx.beans.property
+                        .SimpleStringProperty("Libro");
+            }
+
+            return new javafx.beans.property
+                    .SimpleStringProperty("Revista");
+
+        });
+
+        tblMateriales.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((obs,
+                              anterior,
+                              seleccionado) -> {
+
+                    if (seleccionado != null) {
+
+                        txtCodigo.setText(
+                                seleccionado.getCodigo());
+
+                        txtTitulo.setText(
+                                seleccionado.getTitulo());
+
+                        if (seleccionado instanceof Libro) {
+
+                            Libro libro =
+                                    (Libro) seleccionado;
+
+                            cbTipo.setValue("Libro");
+
+                            txtPaginas.setText(
+                                    String.valueOf(
+                                            libro.getPaginas()));
+
+                        } else {
+
+                            Revista revista =
+                                    (Revista) seleccionado;
+
+                            cbTipo.setValue(
+                                    "Revista");
+
+                            txtEdicion.setText(
+                                    String.valueOf(
+                                            revista.getNumeroEdicion()));
+                        }
+                    }
+                });
+
+        cargarDatos();
+
 
     }
 
 
-
-
+    @FXML
     private void cargarDatos() {
 
         listaMateriales =
-                FXCollections.observableArrayList();
+                FXCollections.observableArrayList(
+                        repository.getDao().obtenerTodos()
+                );
 
-        System.out.println("Lista creada");
+        tblMateriales.setItems(listaMateriales);
 
+        System.out.println(
+                "Registros cargados: "
+                        + listaMateriales.size()
+        );
     }
 
     @FXML
     private void nuevo() {
 
-        System.out.println("Nuevo");
+        txtCodigo.clear();
+
+        txtTitulo.clear();
+
+        txtPaginas.clear();
+
+        txtEdicion.clear();
+
+        cbTipo.setValue(null);
 
     }
 
     @FXML
     private void guardar() {
 
-        System.out.println("Guardar");
+        try {
 
+            MaterialBibliografico material;
+
+            if (cbTipo.getValue().equals("Libro")) {
+
+                material = new Libro(
+                        0,
+                        txtCodigo.getText(),
+                        txtTitulo.getText(),
+                        Integer.parseInt(
+                                txtPaginas.getText())
+                );
+
+            } else {
+
+                material = new Revista(
+                        0,
+                        txtCodigo.getText(),
+                        txtTitulo.getText(),
+                        Integer.parseInt(
+                                txtEdicion.getText())
+                );
+
+            }
+
+            repository.getDao()
+                    .insertar(material);
+
+            cargarDatos();
+
+            nuevo();
+
+            System.out.println("Registro guardado");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+        }
     }
 
     @FXML
     private void cancelar() {
 
-        System.out.println("Cancelar");
+        nuevo();
 
     }
 
     @FXML
     private void eliminar() {
 
-        System.out.println("Eliminar");
+        MaterialBibliografico seleccionado =
+                tblMateriales.getSelectionModel()
+                        .getSelectedItem();
+
+        if (seleccionado == null) {
+
+            System.out.println(
+                    "Seleccione un registro"
+            );
+
+            return;
+        }
+
+        repository.getDao()
+                .eliminar(
+                        seleccionado.getId()
+                );
+
+        cargarDatos();
+
+        nuevo();
+
+        System.out.println(
+                "Registro eliminado"
+        );
 
     }
 }

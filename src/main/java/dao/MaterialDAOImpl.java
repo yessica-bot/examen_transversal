@@ -121,7 +121,14 @@ public class MaterialDAOImpl implements MaterialDAO {
              Statement st = con.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 
+            System.out.println("BASE: " + con.getCatalog());
+
             while (rs.next()) {
+
+                System.out.println(
+                        "Registro encontrado: "
+                                + rs.getString("codigo")
+                );
 
                 String tipo = rs.getString("tipo");
 
@@ -152,7 +159,9 @@ public class MaterialDAOImpl implements MaterialDAO {
             }
 
         } catch (Exception e) {
+
             e.printStackTrace();
+
         }
 
         return lista;
