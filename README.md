@@ -1,4 +1,4 @@
-# 📚 BibliotecaFX
+#  BibliotecaFX
 
 ## Descripción del proyecto
 
