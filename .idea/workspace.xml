@@ -5,13 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6abc648e-48a1-4e40-bddd-322bbb74ea03" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/conexion/ConexionBD.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/conexion/ConexionBD.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controller/BibliotecaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controller/BibliotecaController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dao/MaterialDAOImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dao/MaterialDAOImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/conexion/ConexionBD.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/conexion/ConexionBD.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/controller/BibliotecaController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controller/BibliotecaController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/dao/MaterialDAOImpl.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/dao/MaterialDAOImpl.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,23 +36,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.BibliotecaFX (1).executor&quot;: &quot;Run&quot;,
-    &quot;Maven.BibliotecaFX [javafx:run] (1).executor&quot;: &quot;Run&quot;,
-    &quot;Maven.BibliotecaFX [javafx:run].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.BibliotecaFX [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "Maven. [org.apache.maven.plugins:maven-archetype-plugin:RELEASE:generate].executor": "Run",
+    "Maven.BibliotecaFX (1).executor": "Run",
+    "Maven.BibliotecaFX [javafx:run] (1).executor": "Run",
+    "Maven.BibliotecaFX [javafx:run].executor": "Run",
+    "Maven.BibliotecaFX [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CreateClassDialog.RecentsKey">
       <recent name="repository" />
